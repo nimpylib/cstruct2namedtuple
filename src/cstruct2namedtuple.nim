@@ -1,4 +1,6 @@
 ## minic CPython's structseq
+when defined(nimPreviewSlimSystem):
+  import std/assertions
 
 import std/macros
 import std/macrocache
