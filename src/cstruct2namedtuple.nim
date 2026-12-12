@@ -184,13 +184,17 @@ macro cstructGenNamedTuple*[T: object](desc: typedesc[T], exported: static[bool]
   let nTStr = "struct_" & cT.strVal
   cstructGenNamedTupleImpl(cT, exported, nTStr, mapCTypeToNimTab=mapCTypeToNim)
 
-when isMainModule and defined(posix):
+runnableExamples:
+ when defined(posix):
+  import std/strutils
   import std/posix
-  cstructGenNamedTuple Passwd
-  let c = getpwnam"root"
-  var n: struct_passwd
+  cstructGenNamedTuple Passwd  # generate `struct_Passwd`
+  let c = getpwnam("root")
+  var n: struct_Passwd
   c.toPyNim n
-  echo n
-  echo n[0]
+  assert ($n).startsWith """struct_Passwd(pw_"""
+  assert ($n).contains """pw_name="root""""
+  assert n[0] == "root"
+  assert n.pw_name == "root"
 
 
